@@ -1,0 +1,18 @@
+name: CD - Deploy to local Ubuntu
+
+on:
+  workflow_run:
+    workflows: ["CI - Mining Intelligence Center"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: [self-hosted, Linux, X64]
+    steps:
+      - name: Deploy application
+        run: bash /home/administrator/mining-intelligence-center/deploy.sh
