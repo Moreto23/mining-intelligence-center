@@ -1,0 +1,5 @@
+streamlit>=1.48
+pandas>=2.2
+plotly>=5.24
+paho-mqtt>=2.1
+requests>=2.32
